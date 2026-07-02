@@ -1,0 +1,40 @@
+@model CampaignHeroElementViewModel
+
+<article class="campaign-hero-element experience-element @Model.LayoutWidthCssClass">
+    <div class="campaign-hero-element__content">
+        @if (!string.IsNullOrWhiteSpace(Model.CurrentContent.Kicker))
+        {
+            <p class="campaign-hero-element__kicker" epi-property="@Model.CurrentContent.Kicker">
+                @Model.CurrentContent.Kicker
+            </p>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.CurrentContent.Heading))
+        {
+            <h1 class="campaign-hero-element__heading" epi-property="@Model.CurrentContent.Heading">
+                @Model.CurrentContent.Heading
+            </h1>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.CurrentContent.Text))
+        {
+            <p class="campaign-hero-element__text" epi-property="@Model.CurrentContent.Text">
+                @Model.CurrentContent.Text
+            </p>
+        }
+
+        @if (Model.HasButton)
+        {
+            <a class="btn btn-primary campaign-hero-element__button" href="@Url.ContentUrl(Model.CurrentContent.ButtonLink)" epi-property="@Model.CurrentContent.ButtonText">
+                @Model.CurrentContent.ButtonText
+            </a>
+        }
+    </div>
+
+    @if (Model.HasImage)
+    {
+        <figure class="campaign-hero-element__media" epi-property="@Model.CurrentContent.Image">
+            <img src="@Url.ContentUrl(Model.CurrentContent.Image)" alt="@Model.ImageDescription" />
+        </figure>
+    }
+</article>

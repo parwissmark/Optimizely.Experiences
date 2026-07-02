@@ -1,0 +1,37 @@
+@model Optimizely.Experiences.Models.Experiences.DemoSection
+
+<epi-grid class="demo-section">
+    <epi-styles class="demo-section">
+        <epi-style name="spacing" value="none" class="demo-section--spacing-none" />
+        <epi-style name="spacing" value="small" class="demo-section--spacing-small" />
+        <epi-style name="spacing" value="large" class="demo-section--spacing-large" />
+        <epi-style name="background" value="white" class="demo-section--background-white" />
+        <epi-style name="background" value="soft" class="demo-section--background-soft" />
+        <epi-style name="background" value="dark" class="demo-section--background-dark" />
+    </epi-styles>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Heading) || !string.IsNullOrWhiteSpace(Model.IntroText))
+    {
+        <header class="demo-section__header">
+            @if (!string.IsNullOrWhiteSpace(Model.Heading))
+            {
+                <h2 class="demo-section__heading" epi-property="@Model.Heading">
+                    @Model.Heading
+                </h2>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.IntroText))
+            {
+                <p class="demo-section__intro" epi-property="@Model.IntroText">
+                    @Model.IntroText
+                </p>
+            }
+        </header>
+    }
+
+    <epi-row class="demo-section__row">
+        <epi-column class="demo-section__column">
+            <epi-component />
+        </epi-column>
+    </epi-row>
+</epi-grid>

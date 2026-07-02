@@ -1,0 +1,25 @@
+@model DemoExperienceViewModel
+
+@{
+    Layout = "~/Views/Shared/Layouts/_Experience.cshtml";
+}
+
+<main class="experience-page">
+    <epi-outline class="experience" experience="@Model.CurrentPage">
+        <epi-styles class="experience">
+            <epi-style name="padding" value="none" class="experience--padding-none" />
+            <epi-style name="padding" value="small" class="experience--padding-small" />
+            <epi-style name="padding" value="large" class="experience--padding-large" />
+        </epi-styles>
+
+        <epi-grid class="experience-section">
+            <epi-row class="experience-row">
+                <epi-column class="experience-column">
+                    <epi-component />
+                </epi-column>
+            </epi-row>
+        </epi-grid>
+
+        <epi-component />
+    </epi-outline>
+</main>

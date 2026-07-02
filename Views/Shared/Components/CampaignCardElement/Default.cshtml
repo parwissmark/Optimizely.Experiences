@@ -1,0 +1,33 @@
+@model CampaignCardElementViewModel
+
+<article class="campaign-card-element experience-element @Model.LayoutWidthCssClass">
+    @if (Model.HasImage)
+    {
+        <div class="campaign-card-element__media" epi-property="@Model.CurrentContent.Image">
+            <img src="@Url.ContentUrl(Model.CurrentContent.Image)" alt="@Model.ImageDescription" />
+        </div>
+    }
+
+    <div class="campaign-card-element__body">
+        @if (!string.IsNullOrWhiteSpace(Model.CurrentContent.Heading))
+        {
+            <h3 class="campaign-card-element__heading" epi-property="@Model.CurrentContent.Heading">
+                @Model.CurrentContent.Heading
+            </h3>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.CurrentContent.Text))
+        {
+            <p class="campaign-card-element__text" epi-property="@Model.CurrentContent.Text">
+                @Model.CurrentContent.Text
+            </p>
+        }
+
+        @if (Model.HasLink)
+        {
+            <a class="campaign-card-element__link" href="@Url.ContentUrl(Model.CurrentContent.Link)" epi-property="@Model.CurrentContent.LinkText">
+                @Model.CurrentContent.LinkText
+            </a>
+        }
+    </div>
+</article>

@@ -1,0 +1,38 @@
+@model CampaignCtaElementViewModel
+
+<article class="campaign-cta-element experience-element @Model.LayoutWidthCssClass">
+    <div class="campaign-cta-element__content">
+        @if (!string.IsNullOrWhiteSpace(Model.CurrentContent.Heading))
+        {
+            <h2 class="campaign-cta-element__heading" epi-property="@Model.CurrentContent.Heading">
+                @Model.CurrentContent.Heading
+            </h2>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.CurrentContent.Text))
+        {
+            <p class="campaign-cta-element__text" epi-property="@Model.CurrentContent.Text">
+                @Model.CurrentContent.Text
+            </p>
+        }
+    </div>
+
+    @if (Model.HasAction)
+    {
+        <div class="campaign-cta-element__action">
+            @if (Model.HasButton)
+            {
+                <a class="btn btn-primary campaign-cta-element__button" href="@Url.ContentUrl(Model.CurrentContent.ButtonLink)" epi-property="@Model.CurrentContent.ButtonText">
+                    @Model.CurrentContent.ButtonText
+                </a>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.CurrentContent.SupportingText))
+            {
+                <p class="campaign-cta-element__supporting" epi-property="@Model.CurrentContent.SupportingText">
+                    @Model.CurrentContent.SupportingText
+                </p>
+            }
+        </div>
+    }
+</article>

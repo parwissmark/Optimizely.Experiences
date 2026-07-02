@@ -1,0 +1,50 @@
+@model DemoExperienceViewModel
+
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=10" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@Model.Title</title>
+    @Html.CanonicalLink()
+    @Html.AlternateLinks()
+    <link rel="stylesheet" href="~/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/style.min.css" />
+    <link rel="stylesheet" href="~/css/theme.css" />
+    <link rel="shortcut icon" href="~/favicon.ico" type="image/x-icon" />
+    <required-client-resources area="Header" />
+</head>
+
+<body class="experience-body">
+@await Html.RenderEPiServerQuickNavigatorAsync()
+
+@Html.FullRefreshPropertiesMetaData()
+
+<header class="experience-header">
+    <div class="experience-header__inner">
+        <a class="experience-header__brand" href="~/" aria-label="Alloy">
+            <img class="experience-header__logo" src="~/gfx/logotype.png" alt="Alloy" />
+            <span class="experience-header__brand-text">Alloy</span>
+        </a>
+
+        <div class="experience-header__content">
+            <p class="experience-header__eyebrow">Campaign experience</p>
+            <h1 class="experience-header__title" epi-property="@Model.CurrentPage.Heading">
+                @Model.Heading
+            </h1>
+            @if (Model.HasMetaDescription)
+            {
+                <p class="experience-header__preamble">@Model.CurrentPage.MetaDescription</p>
+            }
+        </div>
+    </div>
+</header>
+
+<div class="experience-shell">
+    @RenderBody()
+</div>
+<required-client-resources area="Footer" />
+<script src="~/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

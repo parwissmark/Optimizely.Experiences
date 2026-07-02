@@ -1,0 +1,24 @@
+@model CampaignIntroElementViewModel
+
+<section class="campaign-intro-element experience-element @Model.LayoutWidthCssClass @Model.ColorCssClass">
+    <epi-styles class="campaign-intro-element">
+        <epi-style name="alignment" value="left" class="campaign-intro-element--alignment-left" />
+        <epi-style name="alignment" value="center" class="campaign-intro-element--alignment-center" />
+        <epi-style name="tone" value="default" class="campaign-intro-element--tone-default" />
+        <epi-style name="tone" value="highlight" class="campaign-intro-element--tone-highlight" />
+    </epi-styles>
+
+    @if (!string.IsNullOrWhiteSpace(Model.CurrentContent.Heading))
+    {
+        <h2 class="campaign-intro-element__heading" epi-property="@Model.CurrentContent.Heading">
+            @Model.CurrentContent.Heading
+        </h2>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(Model.CurrentContent.Preamble))
+    {
+        <p class="campaign-intro-element__preamble" epi-property="@Model.CurrentContent.Preamble">
+            @Model.CurrentContent.Preamble
+        </p>
+    }
+</section>
